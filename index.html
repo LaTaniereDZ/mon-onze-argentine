@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Onze DZ</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+
+    <div class="interface-choix">
+        <h1>Crée ton XI de départ 🇩🇿</h1>
+        
+        <div id="etape-formation" class="step-container active">
+            <h3>Choisis ton dispositif </h3>
+            <div class="formations-btns">
+                <button onclick="choisirFormation('4-3-3')">4-3-3</button>
+                <button onclick="choisirFormation('4-4-2')">4-4-2</button>
+                <button onclick="choisirFormation('3-5-2')">3-5-2</button>
+            </div>
+        </div>
+
+        <div id="etape-terrain" class="step-container">
+            <h3 id="titre-formation">Formation : </h3>
+            <button class="btn-back" onclick="changerFormation()" style="margin-bottom:20px;">Changer de dispositif</button>
+            
+            <div id="terrain-interactif">
+                </div>
+            
+            <button class="btn-generer" onclick="genererVisuelXI()" style="margin-top:20px; width:100%;">GÉNÉRER MON ONZE</button>
+        </div>
+    </div>
+
+    <div id="modal-joueurs" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="fermerModal()">&times;</span>
+            <h3 id="modal-titre">Choisir un joueur</h3>
+            <div id="liste-choix-modal"></div>
+        </div>
+    </div>
+
+    <div id="zone-a-capturer">
+        <div class="top-header">⚽ ALGÉRIE ⚽</div>
+        <div class="main-title">
+            <div class="title-text">MON XI CONTRE L'ARGENTINE</div>
+        </div>
+        
+        <div class="terrain-vert" id="terrain-visuel">
+            <div class="ligne-terrain" id="ligne-attaque"></div>
+            <div class="ligne-terrain" id="ligne-milieu"></div>
+            <div class="ligne-terrain" id="ligne-defense"></div>
+            <div class="ligne-terrain" id="ligne-gardien"></div>
+        </div>
+
+        <div class="footer-visuel">
+            <img src="logos/cdm.png" class="logo-bas-gauche" onerror="this.style.display='none'">
+            <h3>#LaTaniereDZ</h3>
+        </div>
+    </div>
+
+    <div id="resultat">
+        <h3>Ton équipe est prête !</h3>
+        <div id="image-finale"></div>
+        <button id="btn-telecharger" onclick="telechargerImage()">TÉLÉCHARGER L'IMAGE</button>
+    </div>
+
+    <script src="joueurs.js"></script>
+    <script src="script.js"></script>
+    
+</body>
+</html>

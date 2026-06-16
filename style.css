@@ -1,0 +1,185 @@
+/* ============================================================
+   1. BASE & INTERFACE GLOBALE
+   ============================================================ */
+body { 
+    font-family: 'Arial', sans-serif; 
+    background-color: #f0f2f5; 
+    text-align: center; 
+    padding: 10px; 
+    margin: 0;
+}
+
+.interface-choix { 
+    background: white; 
+    max-width: 900px; 
+    margin: 0 auto; 
+    padding: 20px; 
+    border-radius: 10px; 
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1); 
+}
+
+/* --- LOGIQUE DES ÉTAPES --- */
+.step-container { display: none; width: 100%; animation: fadeIn 0.3s; }
+.step-container.active { display: block; }
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* ============================================================
+   2. DESIGN DES BOUTONS DE NAVIGATION
+   ============================================================ */
+.navigation-btns { display: flex; gap: 10px; margin-top: 20px; }
+.btn-step, .btn-generer {
+    background-color: #007238;
+    color: white;
+    padding: 15px;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    flex-grow: 1;
+    text-transform: uppercase;
+}
+.btn-back { background-color: #6c757d; color: white; padding: 15px; border: none; border-radius: 5px; cursor: pointer; }
+
+/* ============================================================
+   3. DESIGN DES FORMATIONS & TERRAIN INTERACTIF (ZONE DE CLIC)
+   ============================================================ */
+.formations-btns { display: flex; gap: 15px; justify-content: center; margin: 30px 0; }
+.formations-btns button { padding: 15px 30px; font-size: 20px; font-weight: bold; background: #007238; color: white; border: none; border-radius: 8px; cursor: pointer; transition: 0.2s; }
+.formations-btns button:hover { background: #005a2c; transform: scale(1.05); }
+
+/* Le terrain interactif devient un vrai terrain vert */
+#terrain-interactif { 
+    background: #2e8b57; 
+    width: 100%; 
+    height: 600px; 
+    border-radius: 10px; 
+    border: 3px solid white; 
+    display: flex; 
+    flex-direction: column; 
+    justify-content: space-around; 
+    padding: 20px 0; 
+    position: relative; 
+    box-sizing: border-box;
+    margin-bottom: 20px;
+}
+
+/* Ligne du milieu de terrain pour faire joli */
+#terrain-interactif::before { content: ''; position: absolute; top: 50%; left: 0; right: 0; border-top: 2px solid rgba(255,255,255,0.4); z-index: 0;}
+#terrain-interactif::after { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 120px; height: 120px; border: 2px solid rgba(255,255,255,0.4); border-radius: 50%; z-index: 0;}
+
+/* Les lignes contenant les joueurs */
+.ligne-interactive { display: flex; justify-content: space-around; width: 100%; z-index: 1; }
+
+/* La case d'un joueur à choisir */
+.slot-joueur { 
+    width: 85px; 
+    height: 105px; 
+    background: rgba(255, 255, 255, 0.9); 
+    border: 2px dashed #007238; 
+    border-radius: 8px; 
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    justify-content: center; 
+    cursor: pointer; 
+    position: relative; 
+    transition: 0.2s;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+}
+.slot-joueur:hover { transform: scale(1.05); background: #fff; border-style: solid; }
+.slot-joueur.rempli { border: 2px solid #007238; background: #fff; }
+
+.slot-plus { font-size: 26px; color: #007238; font-weight: bold; margin-bottom: -5px;}
+.slot-poste { font-size: 10px; font-weight: bold; color: #333; text-transform: uppercase; margin-top: 5px;}
+.slot-photo { width: 55px; height: 55px; object-fit: cover; border-radius: 50%; margin-bottom: 3px; border: 2px solid #eee; }
+.slot-nom { font-size: 11px; font-weight: bold; text-align: center; line-height: 1.1; padding: 0 2px; }
+
+.slot-remove { position: absolute; top: -8px; right: -8px; background: #dc3545; color: white; width: 22px; height: 22px; border-radius: 50%; font-size: 12px; font-weight: bold; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+/* ============================================================
+   4. FENÊTRE MODALE & CARTES DE CHOIX
+   ============================================================ */
+.modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.6); align-items: center; justify-content: center; }
+.modal-content { background-color: white; padding: 25px; border-radius: 12px; width: 90%; max-width: 500px; max-height: 80vh; overflow-y: auto; position: relative; }
+.close { position: absolute; right: 20px; top: 15px; font-size: 28px; font-weight: bold; color: #333; cursor: pointer; }
+
+.carte-choix {
+    display: flex !important;
+    flex-direction: row;
+    align-items: center;
+    cursor: pointer;
+    margin-bottom: 8px;
+    padding: 10px;
+    border-radius: 8px;
+    background-color: #f8f9fa;
+    transition: background 0.2s;
+    border: 1px solid #eee;
+}
+.carte-choix:hover { background-color: #f0f2f5; }
+.carte-choix.grise { opacity: 0.4; cursor: not-allowed; }
+
+.carte-photo { width: 45px; height: 45px; border-radius: 6px; object-fit: cover; margin-right: 15px; background-color: #eee; }
+.carte-infos { flex-grow: 1; display: flex; flex-direction: column; text-align: left; }
+.carte-nom { color: #333; font-weight: bold; font-size: 14px; }
+.carte-club { color: #777; font-size: 11px; text-transform: uppercase; }
+.carte-logo { width: 30px; height: 30px; object-fit: contain; }
+
+/* ============================================================
+   5. TERRAIN VISUEL FINAL (IMAGE GÉNÉRÉE)
+   ============================================================ */
+#zone-a-capturer { 
+    display: none; 
+    width: 850px; 
+    background-color: #1a1a1a; 
+    color: white; 
+    padding: 40px; 
+    box-sizing: border-box; 
+    margin: 20px auto;
+}
+
+.top-header { color: #aaa; margin-bottom: 20px; text-align: center; letter-spacing: 1px; font-weight: bold; font-size: 14px;}
+.main-title { display: flex; margin-bottom: 40px; }
+.title-text { 
+    background: #007238; 
+    color: white; 
+    height: 60px; 
+    width: 100%; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    font-size: 32px; 
+    font-weight: 900; 
+    text-transform: uppercase; 
+    border-radius: 5px; 
+}
+
+.terrain-vert { background: #2e8b57; width: 100%; height: 650px; border-radius: 10px; border: 3px solid white; display: flex; flex-direction: column; justify-content: space-around; padding: 30px 0; position: relative; box-sizing: border-box;}
+/* Lignes du terrain pour le style */
+.terrain-vert::before { content: ''; position: absolute; top: 50%; left: 0; right: 0; border-top: 2px solid rgba(255,255,255,0.5); }
+.terrain-vert::after { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 150px; height: 150px; border: 2px solid rgba(255,255,255,0.5); border-radius: 50%; }
+
+.ligne-terrain { display: flex; justify-content: space-around; width: 100%; z-index: 1; }
+.joueur-terrain { display: flex; flex-direction: column; align-items: center; width: 90px; }
+.joueur-terrain img { width: 70px; height: 70px; border-radius: 50%; border: 3px solid white; object-fit: cover; background: #fff; box-shadow: 0 4px 8px rgba(0,0,0,0.3);}
+.joueur-terrain span { background: rgba(0,0,0,0.8); color: white; padding: 4px 8px; border-radius: 4px; font-size: 13px; margin-top: -10px; font-weight: bold; text-transform: uppercase; text-align: center; line-height: 1.1; z-index: 2; width: 100%; box-sizing: border-box;}
+
+.footer-visuel {
+    border-top: 1px solid #444;
+    margin-top: 30px;
+    padding-top: 20px;
+    text-align: center;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.footer-visuel h3 { margin: 0; color: #fff; font-size: 24px; }
+.logo-bas-gauche { position: absolute; left: 10px; bottom: 5px; height: 60px; object-fit: contain; }
+
+/* ============================================================
+   6. RÉSULTATS & TÉLÉCHARGEMENT
+   ============================================================ */
+#resultat { display: none; margin-top: 30px; }
+.resultat-visible { display: block !important; }
+#btn-telecharger { display: block; margin: 20px auto; background-color: #333; color: white; padding: 15px 30px; border: none; border-radius: 5px; font-weight: bold; cursor: pointer; text-transform: uppercase; }
